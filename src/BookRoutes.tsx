@@ -5,6 +5,7 @@ import { Authentication } from './pages/Authentication/Authentication';
 import { Favorites } from './pages/Favorites/Favorites';
 import { Basket } from './pages/Basket/Basket';
 import { SearchBooks } from './pages/SearchBooks/SearchBooks';
+import { BookDetails } from './pages/BookDetails/BookDetails';
 
 export const BookRoutes = () => {
   return (
@@ -14,6 +15,8 @@ export const BookRoutes = () => {
         <Route path="favorites" element={<Favorites />} />
         <Route path="basket" element={<Basket />} />
         <Route path="/search/:query" element={<SearchBooks />} />
+        <Route path="/book/:query" element={<BookDetails />} />
+
         <Route path="authentication" element={<Authentication />} />
       </Route>
       {/* <Route path="*" element={<Error />} /> */}

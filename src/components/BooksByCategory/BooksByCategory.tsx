@@ -5,10 +5,12 @@ import * as SC from './BooksByCategory.styled.ts';
 import { Container } from '../shared/ui/Container/Container.tsx';
 import { ShoppingCartSimpleIcon } from '@phosphor-icons/react';
 import { FavouriteButton } from '../shared/ui/FavouriteButton/FavouriteButton.tsx';
+import { useNavigate } from 'react-router-dom';
 
 export const BooksByCategory = ({ category }) => {
   const getBooks = useCallback(getBooksByCategory, []);
   const { results, isLoading } = useDataAPI(getBooks, category);
+  const navigate = useNavigate();
 
   return (
     <SC.BooksSection>
@@ -17,8 +19,11 @@ export const BooksByCategory = ({ category }) => {
           {!isLoading &&
             results?.map(({ _id, book_image, description, price, title }) => (
               <li key={_id}>
-                <SC.BooksBox>
-                  <SC.BooksListLink to={`/search/${title}`}>
+                <SC.BooksBox
+                  onClick={() => navigate(`/book/${title}`)}
+                  key={_id}
+                >
+                  <SC.BooksListLink>
                     <SC.BooksImage src={book_image} alt={title} />
                   </SC.BooksListLink>
                   <SC.BooksActionDescription>
@@ -27,7 +32,13 @@ export const BooksByCategory = ({ category }) => {
                 </SC.BooksBox>
                 <SC.BooksWrapper>
                   <SC.PriceWrapper>${price}.00</SC.PriceWrapper>
-                  <FavouriteButton id={_id} />
+                  <FavouriteButton
+                    id={_id}
+                    title={title}
+                    book_image={book_image}
+                    description={description}
+                    price={price}
+                  />
                 </SC.BooksWrapper>
                 <SC.BookCategoryButton type="button">
                   <ShoppingCartSimpleIcon size={32} />

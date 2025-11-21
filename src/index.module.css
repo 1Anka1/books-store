@@ -1,11 +1,5 @@
 @import './assets/variables.css';
 
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
 html:focus-within {
   scroll-behavior: smooth;
 }

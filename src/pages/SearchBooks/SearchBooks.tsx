@@ -2,10 +2,12 @@ import { useCallback } from 'react';
 import { getBooksBySearch } from '../../api/booksBySearch';
 import { useDataAPI } from '../../hooks/useDataAPI';
 import { useParams } from 'react-router-dom';
-
+import { Container } from '../../components/shared/ui/Container/Container.styled';
+import * as SC from './SearchBooks.styled';
+import { Section } from '../../components/shared/ui/Container/Container.styled';
 export const SearchBooks = () => {
-  // const { query } = useParams();
-  //usesearchparams
+  //usesearchparams for sorting and filters
+
   const { query } = useParams();
 
   const getAllBooksBySearch = useCallback(getBooksBySearch, []);
@@ -13,5 +15,16 @@ export const SearchBooks = () => {
 
   console.log('results', results);
 
-  return <div>SearchBooks</div>;
+  return (
+    <Section>
+      <Container>
+        <SC.SearchDetailsWrapper>
+          Search Books
+          {results.map(({ book_image }) => (
+            <img src={book_image} alt="Book Cover" />
+          ))}
+        </SC.SearchDetailsWrapper>
+      </Container>
+    </Section>
+  );
 };

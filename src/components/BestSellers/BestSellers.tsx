@@ -14,7 +14,7 @@ export const BestSellers = ({ results }: BestSellersProps) => {
 
         <SC.BestSellerList>
           {randomBooks.map((book) => (
-            <Link to={`/search/${book.title}`} key={book._id}>
+            <Link to={`/book/${book.title}`} key={book._id}>
               <SC.BestSellerImage src={book.book_image} alt={book.title} />
             </Link>
           ))}

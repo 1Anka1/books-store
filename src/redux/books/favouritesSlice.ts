@@ -1,17 +1,33 @@
 import { createSlice } from '@reduxjs/toolkit';
-import persistReducer from 'redux-persist/es/persistReducer';
+import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
+
+interface Books {
+  id: string;
+  book_image: string;
+  description: string;
+  price: string;
+  title: string;
+}
+
+interface FavouritesState {
+  books: Books[];
+}
+
+const initialState: FavouritesState = {
+  books: [],
+};
 
 export const favouritesSlice = createSlice({
   name: 'favourites',
-  initialState: { books: [] },
+  initialState,
   reducers: {
     addToFavourite(state, { payload }) {
-      state.books = [...state.books, payload];
+      state.books.push(payload);
     },
 
     deleteFromFavourite(state, { payload }) {
-      state.books = state.books.filter((book) => book !== payload);
+      state.books = state.books.filter((book) => book.id !== payload);
     },
   },
 });

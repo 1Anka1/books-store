@@ -1,4 +1,6 @@
 import { useForm } from 'react-hook-form';
+import { registration } from '../../redux/auth/authOperations';
+import { useDispatch } from 'react-redux';
 
 export const RegisterForm = () => {
   const {
@@ -8,15 +10,17 @@ export const RegisterForm = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      username: '',
+      name: '',
       email: '',
       password: '',
     },
   });
 
+  const dispatch = useDispatch();
+
   const onSubmit = (data) => {
-    console.log('Form data:', data);
-    reset();
+    dispatch(registration(data));
+    // reset();
   };
 
   return (
@@ -32,12 +36,10 @@ export const RegisterForm = () => {
       <h2>Register</h2>
 
       <input
-        {...register('username', { required: 'Username is required' })}
-        placeholder="Username"
+        {...register('name', { required: 'name is required' })}
+        placeholder="name"
       />
-      {errors.username && (
-        <p style={{ color: 'red' }}>{errors.username.message}</p>
-      )}
+      {errors.name && <p style={{ color: 'red' }}>{errors.name.message}</p>}
 
       <input
         {...register('email', { required: 'Email is required' })}
@@ -62,3 +64,5 @@ export const RegisterForm = () => {
     </form>
   );
 };
+
+///Homework - read useForm

@@ -14,7 +14,7 @@ export const BooksList = styled.ul`
   margin-bottom: 30px;
 `;
 
-export const BooksListLink = styled(Link)`
+export const BooksListLink = styled.div`
   display: block;
   height: 100%;
   border-radius: 12px;

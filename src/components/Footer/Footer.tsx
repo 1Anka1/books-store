@@ -10,12 +10,12 @@ export const Footer = () => {
   return (
     <SC.Footer>
       <SC.FooterFrame src="/image/vector.png" alt="Vector" />
-      <SC.FooterTopLine />
-      <SC.FooterContent>
-        <span>BookStore Project</span>
-        <span>by Anna Kasianenko</span>
-      </SC.FooterContent>
       <Container>
+        <SC.FooterTopLine />
+        <SC.FooterContent>
+          <span>BookStore Project</span>
+          <span>by Anna Kasianenko</span>
+        </SC.FooterContent>
         <SC.List>
           <SC.ListItems>
             <LinkedinLogoIcon color="grey" size={23} />
