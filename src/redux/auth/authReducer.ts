@@ -34,6 +34,7 @@ export const authSlice = createSlice({
         state.isLogged = true;
         state.isRefreshing = false;
       })
+
       .addCase(login.pending, (state) => state)
       .addCase(login.rejected, (state) => state)
       .addCase(login.fulfilled, (state, { payload }) => {
@@ -42,13 +43,35 @@ export const authSlice = createSlice({
         state.token = payload.token;
         state.isLogged = true;
         state.isRefreshing = false;
+      })
+
+      .addCase(logout.pending, (state) => {
+        state.email = null;
+        state.name = null;
+        state.token = null;
+        state.isLogged = false;
+        state.isRefreshing = false;
+      })
+      .addCase(logout.rejected, (state) => {
+        state.email = null;
+        state.name = null;
+        state.token = null;
+        state.isLogged = false;
+        state.isRefreshing = false;
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.email = null;
+        state.name = null;
+        state.token = null;
+        state.isLogged = false;
+        state.isRefreshing = false;
       }),
 });
 
 const persistConfig = {
-  key: 'favourites',
+  key: 'auth',
   storage,
-  whitelist: ['books'],
+  whitelist: ['token', 'email', 'name', 'isLogged'],
 };
 
 export const authReducer = persistReducer(persistConfig, authSlice.reducer);

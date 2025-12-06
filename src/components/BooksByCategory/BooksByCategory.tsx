@@ -6,6 +6,7 @@ import { Container } from '../shared/ui/Container/Container.tsx';
 import { ShoppingCartSimpleIcon } from '@phosphor-icons/react';
 import { FavouriteButton } from '../shared/ui/FavouriteButton/FavouriteButton.tsx';
 import { useNavigate } from 'react-router-dom';
+import { BasketButton } from '../shared/ui/BasketButton/BasketButton.tsx';
 
 export const BooksByCategory = ({ category }) => {
   const getBooks = useCallback(getBooksByCategory, []);
@@ -40,9 +41,7 @@ export const BooksByCategory = ({ category }) => {
                     price={price}
                   />
                 </SC.BooksWrapper>
-                <SC.BookCategoryButton type="button">
-                  <ShoppingCartSimpleIcon size={32} />
-                </SC.BookCategoryButton>
+                <BasketButton />
               </li>
             ))}
         </SC.BooksList>

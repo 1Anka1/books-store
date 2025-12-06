@@ -14,3 +14,12 @@ export interface Books {
 export interface BestSellersProps {
   results: Books[];
 }
+
+export interface SavedBooks {
+  id: string;
+  book_image: string;
+  description: string;
+  price: string;
+  title: string;
+  count?: number;
+}

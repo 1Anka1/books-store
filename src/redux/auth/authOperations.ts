@@ -17,6 +17,8 @@ export const registration = createAsyncThunk(
     try {
       const { data } = await axios.post('api/auth/register', credentials);
       setAuthHeader(data.token);
+      console.log(data);
+
       return data;
     } catch (error) {
       return thunkApi.rejectWithValue(error.message);

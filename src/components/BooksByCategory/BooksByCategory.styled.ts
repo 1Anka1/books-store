@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import { Section } from '../shared/ui/Container/Container.styled';
-import { Link } from 'react-router-dom';
 
 export const BooksSection = styled(Section)`
   text-align: center;
@@ -73,24 +72,6 @@ export const BooksWrapper = styled.div`
   display: flex;
   gap: 15px;
   padding: 15px 0 10px;
-`;
-
-export const BookCategoryButton = styled.button`
-  width: 100%;
-  padding: 5px;
-  font-size: 20px;
-  cursor: pointer;
-  background-color: var(--light-color);
-  color: var(--grey-color);
-  border: 2px solid var(--dark-color);
-  border-radius: 20px;
-  color: var(--dark-color);
-  background-color: var(--first-primary-color);
-
-  &:hover {
-    color: var(--light-color);
-    transition: color 250ms var(--timing-function);
-  }
 `;
 
 export const PriceWrapper = styled.div`

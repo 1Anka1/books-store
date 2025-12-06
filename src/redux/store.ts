@@ -10,14 +10,14 @@ import {
   REGISTER,
 } from 'redux-persist';
 import { authReducer, authSlice } from './auth/authReducer';
+import { basketReducer, basketSlice } from './books/basketSlice';
 
 export const store = configureStore({
   reducer: {
     [favouritesSlice.name]: favouritesReducer,
     [authSlice.name]: authReducer,
+    [basketSlice.name]: basketReducer,
   },
-
-  devTools: true,
 
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -26,7 +26,5 @@ export const store = configureStore({
       },
     }),
 });
-
-console.log('REDUCERS:', store.getState());
 
 export const persistor = persistStore(store);

@@ -5,11 +5,14 @@ import {
   UserIcon,
   ShoppingCartSimpleIcon,
 } from '@phosphor-icons/react';
-import { getFavourites } from '../../redux/selectors';
+import { getBookBasket, getFavourites } from '../../redux/selectors';
 import { useSelector } from 'react-redux';
+import { useAuthSelector } from '../../hooks/useAuthSelector';
 
 export const Navigation = () => {
   const { books } = useSelector(getFavourites);
+  const { isLogged } = useAuthSelector();
+  const booksBasket = useSelector(getBookBasket);
 
   return (
     <SC.NavWrapper>
@@ -20,16 +23,20 @@ export const Navigation = () => {
       </SC.LogoWrapper>
 
       <SC.LinkWrapper>
-        <SC.NavigationLink to="favorites">
-          <SC.SpanWrapper>
-            <BookmarkSimpleIcon size={32} />
-            {books.length > 0 && <span>{books.length}</span>}
-          </SC.SpanWrapper>
-        </SC.NavigationLink>
+        {isLogged && (
+          <SC.NavigationLink to="favorites">
+            <SC.SpanWrapper>
+              <BookmarkSimpleIcon size={32} />
+              {books.length > 0 && <span>{books.length}</span>}
+            </SC.SpanWrapper>
+          </SC.NavigationLink>
+        )}
+
         <SC.NavigationLink to="basket">
           <ShoppingCartSimpleIcon size={32} />
+          {booksBasket.length > 0 && <span>{booksBasket.length}</span>}
         </SC.NavigationLink>
-        <SC.NavigationLink to="authentication">
+        <SC.NavigationLink to="auth/register">
           <UserIcon size={32} />
         </SC.NavigationLink>
       </SC.LinkWrapper>

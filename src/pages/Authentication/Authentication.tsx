@@ -1,10 +1,10 @@
-import { RegisterForm } from '../../components/RegisterForm/RegisterForm';
+import { AuthForm } from '../../components/AuthForm/AuthForm';
 import { Container } from '../../components/shared/ui/Container/Container.styled';
 
-export const Authentication = () => {
+export const Authentication = ({ mode }) => {
   return (
     <Container>
-      <RegisterForm />
+      <AuthForm mode={mode} />
     </Container>
   );
 };

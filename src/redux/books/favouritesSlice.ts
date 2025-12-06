@@ -1,17 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
-
-interface Books {
-  id: string;
-  book_image: string;
-  description: string;
-  price: string;
-  title: string;
-}
+import { SavedBooks } from '../../models/Books';
 
 interface FavouritesState {
-  books: Books[];
+  books: SavedBooks[];
 }
 
 const initialState: FavouritesState = {

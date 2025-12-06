@@ -3,56 +3,75 @@ import styled from 'styled-components';
 export const Footer = styled.footer`
   position: relative;
   width: 100%;
-  height: 35vh;
+  height: 30vh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+
   overflow: hidden;
+  padding-top: 40px;
+`;
+
+export const FooterFrame = styled.img`
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: 30vh;
+  transform: rotate(180deg);
+  opacity: 0.9;
+  pointer-events: none;
+`;
+
+export const Center = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  z-index: 2;
 `;
 
 export const FooterTopLine = styled.div`
   width: 80%;
   border-top: 2px dotted #6d6d6d;
-  margin-bottom: 30px;
-  z-index: 2;
-`;
-
-export const FooterFrame = styled.img`
-  position: absolute;
-  width: 100%;
-  max-height: 35vh;
-  bottom: 0;
-  z-index: 0;
-  transform: rotate(180deg);
-`;
-
-export const List = styled.ul`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
 `;
 
 export const FooterContent = styled.div`
   width: 80%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  z-index: 1;
-  font-size: 20px;
+
+  font-size: 18px;
+  color: var(--dark-color);
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+`;
+
+export const List = styled.ul`
+  display: flex;
+  align-items: center;
+  gap: 18px;
 `;
 
 export const ListItems = styled.li`
-  padding: 5px 10px;
-  border: 2px solid var(--dark-color);
+  padding: 6px;
   border-radius: 50%;
   background-color: var(--light-color);
-  box-shadow: 0 8px 0 -1px var(--second-primary-color);
-  transition: all 0.2s var(--timing-function);
+  border: 2px solid var(--dark-color);
+
+  box-shadow: 0 6px 0 -1px var(--second-primary-color);
+  transition: 0.2s;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
-    transform: translateY(3px);
-    box-shadow: 0px 3px 0 -1px var(--second-primary-color);
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 -1px var(--second-primary-color);
   }
 `;
