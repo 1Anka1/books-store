@@ -63,7 +63,7 @@ export const ListItems = styled.li`
   background-color: var(--light-color);
   border: 2px solid var(--dark-color);
 
-  box-shadow: 0 6px 0 -1px var(--second-primary-color);
+  box-shadow: 5px 7px 0 var(--second-primary-color);
   transition: 0.2s;
 
   display: flex;
@@ -71,7 +71,7 @@ export const ListItems = styled.li`
   justify-content: center;
 
   &:hover {
-    transform: translateY(2px);
-    box-shadow: 0 3px 0 -1px var(--second-primary-color);
+    transform: translate(3px, 2px);
+    box-shadow: 1px 4px 0 var(--second-primary-color);
   }
 `;

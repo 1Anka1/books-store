@@ -16,17 +16,20 @@ export const basketSlice = createSlice({
   initialState,
   reducers: {
     addToBasket(state, { payload }) {
-      state.booksBasket.push(payload);
+      const { id, count } = payload;
+      const existingBook = state.booksBasket.find((b) => b.id === id);
+
+      if (existingBook) {
+        existingBook.count = count;
+      } else {
+        state.booksBasket.push(payload);
+      }
     },
 
     deleteFromBasket(state, { payload }) {
       state.booksBasket = state.booksBasket.filter(
         (book) => book.id !== payload
       );
-    },
-
-    bookCount(state, { payload }) {
-      state.booksBasket = payload;
     },
   },
 });

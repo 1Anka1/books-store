@@ -43,10 +43,3 @@ export const FavouriteButton = ({
     </SC.FavouriteButton>
   );
 };
-
-// const [isMarked, setIsMarked] = useState(false);
-// useEffect(() => {
-//   if (favourites.books.find((book) => book.id === id)) {
-//     setIsMarked(true);
-//   }
-// }, [favourites, id]);

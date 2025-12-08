@@ -22,7 +22,7 @@ export const Items = styled.li`
   border-radius: 10px;
   padding: 25px;
   text-align: center;
-  box-shadow: 12px 10px 0px -1px var(--hover-color);
+  box-shadow: 12px 10px 0px var(--hover-color);
   font-weight: 700;
   font-size: 20px;
   cursor: pointer;
@@ -30,8 +30,8 @@ export const Items = styled.li`
     box-shadow 250ms var(--timing-function);
 
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0px 0px 0px 0px var(--hover-color);
+    transform: translate(8px, 3px);
+    box-shadow: 6px 7px 0px var(--hover-color);
   }
 
   &:active {
@@ -43,27 +43,20 @@ export const Items = styled.li`
 export const ButtonToggle = styled.button`
   cursor: pointer;
   border: 2px solid var(--dark-color);
-  border-radius: 10px;
-  padding: 12px 24px;
-  background-color: var(--hover-color);
-  color: var(--light-color);
+  border-radius: 35px;
+  padding: 20px 30px;
   font-weight: 700;
   font-size: 18px;
-  box-shadow: 7px 6px 0px -1px var(--hover-color);
+
+  background-color: var(--hover-color);
+  color: var(--light-color);
+  box-shadow: 12px 10px 0px var(--hover-color);
+
   transition: transform 250ms var(--timing-function),
-    box-shadow 250ms var(--timing-function),
-    background-color 250ms var(--timing-function),
-    color 250ms var(--timing-function);
+    box-shadow 250ms var(--timing-function);
 
   &:hover {
-    transform: translateX(5px) translateY(5px);
-    box-shadow: 0px 0px 0px 0px var(--hover-color);
-    background-color: var(--light-color);
-    color: var(--hover-color);
-  }
-
-  &:active {
-    transform: translateY(-2px);
-    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.3);
+    transform: translate(8px, 3px);
+    box-shadow: 6px 7px 0px var(--hover-color);
   }
 `;
