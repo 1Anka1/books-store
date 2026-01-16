@@ -1,17 +1,18 @@
 import styled from 'styled-components';
 
-export const BookDetailsWrapper = styled.div`
+export const BookItemDetailsWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 150px;
+  gap: 50px;
+  margin-bottom: 50px;
 `;
 
 export const ContentWrapper = styled.div`
   width: 500px;
   display: flex;
   flex-direction: column;
-  gap: 45px;
+  gap: 30px;
 `;
 
 export const Title = styled.h2`
@@ -27,20 +28,24 @@ export const TitleWrapper = styled.div`
 
 export const Image = styled.img`
   border-radius: 12px;
-  height: 400px;
+  max-height: 450px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15), 0 10px 12px rgba(0, 0, 0, 0.1),
     4px 4px 0 rgba(0, 0, 0, 0.05);
   transition: transform 0.25s var(--timing-function),
     box-shadow 0.25s var(--timing-function);
 `;
 
-export const DashedWrapper = styled.p`
+export const DashedWrapper = styled.div`
   font-size: 14px;
   color: var(--grey-color);
   border: 2px black dashed;
   border-radius: 20px;
   padding: 25px;
   box-shadow: 10px 12px 0px -1px var(--grey-color);
+`;
+
+export const Paragraf = styled.p`
+  margin-bottom: 10px;
 `;
 
 export const Price = styled.p`
@@ -53,6 +58,7 @@ export const FlexWrapper = styled.div`
   display: flex;
   gap: 16px;
   align-items: center;
+  justify-content: space-between;
 `;
 
 export const BuyNowButton = styled.button`
@@ -93,4 +99,18 @@ export const CountWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+`;
+
+export const OtherFormatItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+`;
+
+export const OtherFormatsWrapper = styled.div`
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+  justify-items: center;
+  margin: 40px 0 40px 0px;
 `;

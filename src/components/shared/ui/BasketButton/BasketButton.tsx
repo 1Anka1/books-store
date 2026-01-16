@@ -2,7 +2,6 @@ import { ShoppingCartSimpleIcon } from '@phosphor-icons/react';
 import * as SC from './BasketButton.styled';
 import { useDispatch, useSelector } from 'react-redux';
 import { getBookInBasket } from '../../../../redux/selectors';
-import { useEffect, useState } from 'react';
 import { addToBasket } from '../../../../redux/books/basketSlice';
 
 interface Iprops {
@@ -23,6 +22,7 @@ export const BasketButton = ({
   title,
   qty,
   count,
+  variant,
 }: Iprops) => {
   const dispatch = useDispatch();
 
@@ -46,6 +46,7 @@ export const BasketButton = ({
       type="button"
       onClick={handelAddToClick}
       disabled={isAdded && count >= qty}
+      $variant={variant}
     >
       <ShoppingCartSimpleIcon size={32} />
     </SC.BasketWrapper>

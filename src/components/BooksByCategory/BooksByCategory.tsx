@@ -51,6 +51,7 @@ export const BooksByCategory = ({ category }) => {
                     price={price}
                     qty={qty}
                     count={1}
+                    variant="main"
                   />
                 </li>
               )

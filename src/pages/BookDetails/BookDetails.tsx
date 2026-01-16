@@ -13,22 +13,24 @@ export const BookDetails = () => {
   const getAllBooksBySearch = useCallback(getBooksBySearch, []);
   const { results } = useDataAPI(getAllBooksBySearch, query);
 
+  const mainBook = results?.[0];
+  const otherFormats = results?.slice(1) ?? [];
+
   return (
     <Section>
       <Container>
-        {results.map(
-          ({ _id, book_image, title, author, description, price, qty }) => (
-            <BookItemDetails
-              _id={_id}
-              book_image={book_image}
-              title={title}
-              author={author}
-              description={description}
-              price={price}
-              qty={qty}
-              key={_id}
-            />
-          )
+        {mainBook && (
+          <BookItemDetails
+            _id={mainBook._id}
+            book_image={mainBook.book_image}
+            title={mainBook.title}
+            author={mainBook.author}
+            description={mainBook.description}
+            price={mainBook.price}
+            qty={mainBook.qty}
+            category={mainBook.category}
+            otherFormats={otherFormats}
+          />
         )}
       </Container>
     </Section>

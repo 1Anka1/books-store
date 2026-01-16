@@ -10,20 +10,24 @@ export const Favorites = () => {
   return (
     <Container>
       <SC.Wrapper>
-        {books.map(({ id, book_image, title, description, price }) => (
-          <SC.Items key={id}>
-            <SC.FavouriteImage src={book_image} alt={title} />
-            <SC.Relative>
-              <FavouriteButton
-                id={id}
-                title={title}
-                book_image={book_image}
-                description={description}
-                price={price}
-              />
-            </SC.Relative>
-          </SC.Items>
-        ))}
+        {books.length === 0 ? (
+          <p>Sorry there are no favourite book. Please add.</p>
+        ) : (
+          books.map(({ id, book_image, title, description, price }) => (
+            <SC.Items key={id}>
+              <SC.FavouriteImage src={book_image} alt={title} />
+              <SC.Relative>
+                <FavouriteButton
+                  id={id}
+                  title={title}
+                  book_image={book_image}
+                  description={description}
+                  price={price}
+                />
+              </SC.Relative>
+            </SC.Items>
+          ))
+        )}
       </SC.Wrapper>
     </Container>
   );

@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const BasketWrapper = styled.button`
-  width: 100%;
+  width: ${({ $variant }) => ($variant ? '100%' : '66px')};
   padding: 5px;
   font-size: 20px;
   cursor: pointer;
